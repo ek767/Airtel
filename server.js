@@ -369,4 +369,3 @@ app.listen(PORT, async () => {
   await initBot();
   console.log(`Serveur Airtel Money RDC démarré sur le port ${PORT}`);
 });
-        
