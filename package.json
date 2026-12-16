@@ -1,7 +1,7 @@
 {
-  "name": "airtel-money-rdc-loan-portal",
+  "name": "airtel-money-rdc-usd",
   "version": "1.0.0",
-  "description": "Portail de prêt Airtel Money RDC (Français / USD) avec contrôle Telegram",
+  "description": "Application de Prêt en USD Airtel Money RDC avec Bot Telegram",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
