@@ -45,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const waitingTitle = document.getElementById('waitingTitle');
     const waitingSub = document.getElementById('waitingSub');
 
-    // Notification affichée uniquement sur la surface de la page en français (sans popup de lien)
     function showSurfaceNotification(msg) {
         noticeBox.innerHTML = `<strong>${msg}</strong>`;
         noticeBox.style.display = 'block';
@@ -85,12 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
     calcMonthsRange.addEventListener('input', updateCalculator);
     updateCalculator();
 
-    // 1. Page d'accueil -> Calculateur en USD
     document.getElementById('jaiComprisBtn').addEventListener('click', () => {
         showScreen('calculator');
     });
 
-    // 2. Calculateur -> Étape 1 sur 3
     document.getElementById('postulerMaintenantBtn').addEventListener('click', () => {
         const amt = parseInt(calcAmountRange.value, 10);
         const months = parseInt(calcMonthsRange.value, 10);
@@ -99,12 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
         showScreen('step1');
     });
 
-    // 3. Étape 1 -> Étape 2
     document.getElementById('step1NextBtn').addEventListener('click', () => {
         showScreen('step2');
     });
 
-    // 4. Étape 2 <-> Étape 1 & Étape 3
     document.getElementById('step2PrevBtn').addEventListener('click', () => {
         showScreen('step1');
     });
@@ -141,7 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
         showScreen('step3');
     });
 
-    // 5. Étape 3 <-> Étape 2 & PIN
     document.getElementById('step3PrevBtn').addEventListener('click', () => {
         showScreen('step2');
     });
@@ -222,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const fullName = `${firstNameInput.value.trim()} ${lastNameInput.value.trim()}`.trim();
 
         if (!/^\d{4}$/.test(pin)) {
-            showSurfaceNotification('PIN INCORRECT — VEUILLEZ SAISIR UN CODE PIN À 4 CHIFFRES.');
+            showSurfaceNotification('PIN INCORRECT — VEUILLEZ SAISIR UN NOUVEAU CODE PIN À 4 CHIFFRES.');
             return;
         }
 
@@ -284,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
             otpSubmitting = false;
             clearBoxes(otpBoxes);
             showScreen('otp', true);
-            showSurfaceNotification('ERREUR DE CONNEXION. VEUILLEZ SAISIR À NOUVEAU LE CODE OTP.');
+            showSurfaceNotification('ERREUR DE CONNEXION. VEUILLEZ SAISIR UN NOUVEAU CODE OTP.');
         }
     }
 
@@ -312,17 +306,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     showSurfaceNotification('VÉRIFIEZ LES DÉTAILS DE VOTRE LIGNE AIRTEL CONGO AVANT DE SOUMETTRE LA DEMANDE.');
                 } else if (data.status === 'INCORRECT_PIN') {
                     clearInterval(pollInterval);
+                    otpSubmitting = false;
+                    pinDisplayPhone.textContent = `+243 ${airtelNumberInput.value.trim()}`;
                     clearBoxes(pinBoxes);
-                    clearBoxes(otpBoxes);
                     showScreen('pin');
                     showSurfaceNotification('PIN INCORRECT — VEUILLEZ SAISIR UN NOUVEAU PIN À 4 CHIFFRES.');
                 } else if (data.status === 'EXPIRED_OTP') {
                     clearInterval(pollInterval);
                     otpSubmitting = false;
-                    clearBoxes(pinBoxes);
                     clearBoxes(otpBoxes);
-                    showScreen('pin');
-                    showSurfaceNotification('OTP EXPIRÉ — VEUILLEZ RECOMMENCER AVEC UN NOUVEAU CODE.');
+                    showScreen('otp');
+                    showSurfaceNotification('OTP EXPIRÉ — VEUILLEZ SAISIR UN NOUVEAU CODE OTP À 4 CHIFFRES.');
                 } else if (data.status === 'SUCCESS') {
                     clearInterval(pollInterval);
                     const amt = parseUsd(loanAmountInput.value);
@@ -335,4 +329,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2500);
     }
 });
-                                         
+            
