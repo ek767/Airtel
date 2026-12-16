@@ -422,15 +422,20 @@ input[type="range"] {
 .screen-footer-actions {
     padding: 12px 18px 20px 18px;
     margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .two-btn-row {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 10px;
 }
 
 .btn-red-solid {
+    flex: 1;
     width: 100%;
     background-color: var(--airtel-red);
     color: var(--airtel-white);
@@ -441,6 +446,10 @@ input[type="range"] {
     font-weight: 800;
     cursor: pointer;
     letter-spacing: 0.3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .btn-red-solid:hover {
@@ -448,6 +457,7 @@ input[type="range"] {
 }
 
 .btn-gray-soft {
+    flex: 1;
     width: 100%;
     background-color: var(--airtel-gray-btn);
     color: var(--airtel-ink);
@@ -457,6 +467,10 @@ input[type="range"] {
     font-size: 0.86rem;
     font-weight: 800;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .red-spinner {
@@ -507,4 +521,3 @@ input[type="range"] {
     line-height: 1.5;
     max-width: 340px;
     }
-    
