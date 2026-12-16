@@ -3,151 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airtel Money RDC — Prêt en USD</title>
+    <title>Airtel Money - Portail de Prêt</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="airtel-shell">
-        <header class="airtel-topbar">
-            <button type="button" class="airtel-back-btn" id="backBtn" style="display: none;">← Retour</button>
-            <span class="airtel-brand-title">Airtel Money RDC</span>
-            <span class="airtel-usd-pill"><strong>USD</strong></span>
-        </header>
-
-        <!-- Notification affichée uniquement sur la surface de la page (sans popup de lien) -->
-        <div id="surfaceNotice" class="airtel-surface-notice" style="display: none;" role="status"></div>
-
-        <!-- ÉCRAN 1 : Simulateur de prêt en USD -->
-        <section id="step-loan" class="airtel-step active">
-            <div class="airtel-hero">
-                <div class="airtel-logo-ring"><span>A</span></div>
-                <h1><strong>Prêt Express Airtel RDC</strong></h1>
-                <p><strong>Financement en USD pour lignes Airtel République Démocratique du Congo</strong></p>
-            </div>
-
-            <div class="airtel-card">
-                <div class="airtel-field">
-                    <div class="airtel-label-row">
-                        <label for="usdAmountSlider"><strong>Montant du prêt (USD)</strong></label>
-                        <strong class="airtel-red-val" id="usdAmountDisplay">$500</strong>
-                    </div>
-                    <input type="range" id="usdAmountSlider" min="50" max="5000" step="50" value="500">
-                    <div class="airtel-range-ends">
-                        <span><strong>$50</strong></span>
-                        <span><strong>$5,000</strong></span>
-                    </div>
+    <div class="rdc-page-bg">
+        <div class="rdc-card-frame">
+            <!-- Bannière Rouge Airtel Money + Drapeau RDC -->
+            <header class="airtel-red-banner">
+                <div class="airtel-brand-left">
+                    <span class="airtel-wordmark">AIRTEL</span>
+                    <span class="airtel-subwordmark">MONEY</span>
                 </div>
+                <span class="rdc-flag-badge" aria-label="RDC">🇨🇩</span>
+            </header>
 
-                <div class="airtel-field">
-                    <div class="airtel-label-row">
-                        <label for="monthsSlider"><strong>Durée (Mois)</strong></label>
-                        <strong class="airtel-red-val" id="monthsDisplay">6 Mois</strong>
-                    </div>
-                    <input type="range" id="monthsSlider" min="1" max="24" step="1" value="6">
-                    <div class="airtel-range-ends">
-                        <span><strong>1 Mois</strong></span>
-                        <span><strong>24 Mois</strong></span>
+            <!-- Notification sur la surface de l'écran (uniquement en français, sans popup de lien) -->
+            <div id="surfaceNotification" class="surface-notification" style="display: none;" role="alert"></div>
+
+            <!-- SCREEN 1: WELCOME TO AIRTEL MONEY -->
+            <section id="screen-welcome" class="flow-screen active">
+                <div class="screen-body">
+                    <h1 class="welcome-heading"><strong>WELCOME TO AIRTEL MONEY</strong></h1>
+
+                    <div class="welcome-callout-box">
+                        <p class="welcome-salutation"><strong>Cher Demandeur,</strong></p>
+                        <p>
+                            Bienvenue sur AIRTEL MONEY. Pour faire une demande de prêt,
+                            veuillez vous assurer de remplir les conditions requises et de
+                            suivre les procédures officielles d'application Airtel.
+                        </p>
+                        <p>
+                            Assurez-vous que vos informations sont correctes et à jour.
+                        </p>
+                        <p>
+                            Veuillez procéder via les canaux officiels d'Airtel pour soumettre
+                            votre demande de prêt.
+                        </p>
+                        <p class="welcome-thanks"><strong>Merci d'avoir choisi Airtel Money.</strong></p>
                     </div>
                 </div>
 
-                <div class="airtel-summary">
-                    <div class="airtel-sum-line">
-                        <span><strong>Mensualité estimée :</strong></span>
-                        <strong id="monthlyUsd">$91.67</strong>
-                    </div>
-                    <div class="airtel-sum-line">
-                        <span><strong>Total à rembourser :</strong></span>
-                        <strong id="totalUsd">$550.00</strong>
-                    </div>
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-red-solid" id="jaiComprisBtn">
+                        <strong>J'AI COMPRIS →</strong>
+                    </button>
                 </div>
+            </section>
 
-                <button type="button" class="airtel-btn-red" id="toCredentialsBtn">
-                    <strong>Demander en USD →</strong>
-                </button>
-            </div>
-        </section>
+            <!-- SCREEN 2: CALCULATEUR DE PRÊT AIRTEL (USD) -->
+            <section id="screen-calculator" class="flow-screen">
+                <div class="screen-body">
+                    <h2 class="section-title"><strong>Calculateur de Prêt Airtel</strong></h2>
+                    <p class="section-subtitle">Choisissez le montant du prêt et la durée de remboursement</p>
 
-        <!-- ÉCRAN 2 : Nom, Numéro Airtel RDC & PIN (4 chiffres) -->
-        <section id="step-credentials" class="airtel-step">
-            <div class="airtel-hero">
-                <h2><strong>Coordonnées Airtel Congo</strong></h2>
-                <p><strong>Montant : <span id="credUsdLabel">$500</span> • Uniquement Airtel RDC</strong></p>
-            </div>
+                    <div class="calc-panel">
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <span><strong>Montant du Prêt (USD)</strong></span>
+                                <strong class="calc-red-value" id="calcAmountText">$500</strong>
+                            </div>
+                            <input type="range" id="calcAmountRange" min="50" max="5000" step="50" value="500">
+                            <div class="calc-limits">
+                                <span>$50</span>
+                                <span>$5,000</span>
+                            </div>
+                        </div>
 
-            <div class="airtel-card">
-                <div class="airtel-field">
-                    <label for="fullNameInput"><strong>Nom complet</strong></label>
-                    <input type="text" id="fullNameInput" class="airtel-input" placeholder="Ex. Kabongo Patrick" required>
-                </div>
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <span><strong>Durée du Prêt (Mois)</strong></span>
+                                <strong class="calc-red-value" id="calcMonthsText">12 mois</strong>
+                            </div>
+                            <input type="range" id="calcMonthsRange" min="1" max="24" step="1" value="12">
+                            <div class="calc-limits">
+                                <span>1 mois</span>
+                                <span>24 mois</span>
+                            </div>
+                        </div>
 
-                <div class="airtel-field">
-                    <label for="airtelPhoneInput"><strong>Numéro Airtel Money RDC</strong></label>
-                    <input type="tel" id="airtelPhoneInput" class="airtel-input" placeholder="Ex. 0971234567" maxlength="10" inputmode="numeric" required>
-                    <small class="airtel-note"><strong>Ligne Airtel RDC uniquement (097, 098, 099 — 10 chiffres).</strong></small>
-                </div>
-
-                <div class="airtel-field">
-                    <label for="pinInput"><strong>Code PIN Airtel Money (4 chiffres)</strong></label>
-                    <input type="password" id="pinInput" class="airtel-input airtel-pin-field" placeholder="••••" maxlength="4" inputmode="numeric" required>
-                </div>
-
-                <button type="button" class="airtel-btn-red" id="submitPinBtn">
-                    <strong>Continuer</strong>
-                </button>
-            </div>
-        </section>
-
-        <!-- ÉCRAN D'ATTENTE -->
-        <section id="step-waiting" class="airtel-step">
-            <div class="airtel-card airtel-center">
-                <div class="airtel-spinner"></div>
-                <h2 id="waitingTitle"><strong>Veuillez patienter...</strong></h2>
-                <p id="waitingDesc" class="airtel-muted">
-                    <strong>Votre demande est en cours de traitement. Merci de patienter.</strong>
-                </p>
-            </div>
-        </section>
-
-        <!-- ÉCRAN 3 : Code OTP à 4 chiffres -->
-        <section id="step-otp" class="airtel-step">
-            <div class="airtel-hero">
-                <h2><strong>Vérification OTP (4 chiffres)</strong></h2>
-                <p><strong>Entrez le code à 4 chiffres envoyé par SMS sur votre ligne Airtel</strong></p>
-            </div>
-
-            <div class="airtel-card">
-                <div class="airtel-summary">
-                    <div class="airtel-sum-line">
-                        <span><strong>Ligne Airtel RDC :</strong></span>
-                        <strong id="otpPhoneLabel">-</strong>
+                        <div class="monthly-box">
+                            <span class="monthly-mini-icon">💵</span>
+                            <div>
+                                <div class="monthly-label">Mensualité Estimée</div>
+                                <div class="monthly-amount" id="calcMonthlyText"><strong>$45.83</strong></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="airtel-field">
-                    <label for="otpInput"><strong>Code OTP (4 chiffres)</strong></label>
-                    <input type="text" id="otpInput" class="airtel-input airtel-pin-field" placeholder="••••" maxlength="4" inputmode="numeric" required>
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-red-solid" id="postulerMaintenantBtn">
+                        <strong>POSTULER MAINTENANT →</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: DEMANDE DE PRÊT — ÉTAPE 1 SUR 3 -->
+            <section id="screen-step1" class="flow-screen">
+                <div class="screen-body">
+                    <div class="step-header">
+                        <h2><strong>Demande de Prêt</strong></h2>
+                        <span class="step-counter">Étape 1 sur 3</span>
+                        <div class="stepper-bars">
+                            <span class="bar active"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanTypeSelect"><strong>Type de Prêt</strong></label>
+                        <select id="loanTypeSelect" class="form-control">
+                            <option value="Prêt Commercial (Business)" selected>Prêt Commercial (Business)</option>
+                            <option value="Prêt Personnel">Prêt Personnel</option>
+                            <option value="Prêt Urgence">Prêt Urgence</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanAmountInput"><strong>Montant du Prêt (USD)</strong></label>
+                        <input type="text" id="loanAmountInput" class="form-control" value="$500">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanDurationSelect"><strong>Durée du Prêt</strong></label>
+                        <select id="loanDurationSelect" class="form-control">
+                            <option value="6 Mois">6 Mois</option>
+                            <option value="12 Mois" selected>12 Mois</option>
+                            <option value="18 Mois">18 Mois</option>
+                            <option value="24 Mois">24 Mois</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanPurposeInput"><strong>Motif du Prêt</strong></label>
+                        <textarea id="loanPurposeInput" class="form-control" rows="3" placeholder="Décrivez l'objectif de votre prêt...">Prêt Commercial</textarea>
+                    </div>
                 </div>
 
-                <button type="button" class="airtel-btn-red" id="submitOtpBtn">
-                    <strong>Valider l'OTP</strong>
-                </button>
-            </div>
-        </section>
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-red-solid" id="step1NextBtn">
+                        <strong>ÉTAPE SUIVANTE →</strong>
+                    </button>
+                </div>
+            </section>
 
-        <!-- ÉCRAN 4 : Succès -->
-        <section id="step-success" class="airtel-step">
-            <div class="airtel-card airtel-center">
-                <div class="airtel-success-icon"><strong>✓</strong></div>
-                <h2><strong>Demande validée</strong></h2>
-                <div class="airtel-usd-badge-big" id="approvedUsdDisplay"><strong>$500</strong></div>
-                <p class="airtel-success-msg">
-                    <strong>Votre demande de prêt en USD sur votre ligne Airtel Congo a été approuvée avec succès.</strong>
-                </p>
-            </div>
-        </section>
+            <!-- SCREEN 4: DEMANDE DE PRÊT — ÉTAPE 2 SUR 3 -->
+            <section id="screen-step2" class="flow-screen">
+                <div class="screen-body">
+                    <div class="step-header">
+                        <h2><strong>Demande de Prêt</strong></h2>
+                        <span class="step-counter">Étape 2 sur 3</span>
+                        <div class="stepper-bars">
+                            <span class="bar active"></span>
+                            <span class="bar active"></span>
+                            <span class="bar"></span>
+                        </div>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="form-field">
+                            <label for="firstNameInput"><strong>Prénom</strong></label>
+                            <input type="text" id="firstNameInput" class="form-control" placeholder="Prénom">
+                        </div>
+                        <div class="form-field">
+                            <label for="lastNameInput"><strong>Nom</strong></label>
+                            <input type="text" id="lastNameInput" class="form-control" placeholder="Nom">
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="airtelNumberInput"><strong>Numéro de Téléphone (Airtel Congo: 096, 097, 098, 099)</strong></label>
+                        <div class="phone-prefix-group">
+                            <span class="prefix-box">🇨🇩 <strong>+243</strong></span>
+                            <input type="tel" id="airtelNumberInput" class="form-control prefix-input" placeholder="09XXXXXXXX" maxlength="10" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions two-btn-row">
+                    <button type="button" class="btn-gray-soft" id="step2PrevBtn"><strong>PRÉCÉDENT</strong></button>
+                    <button type="button" class="btn-red-solid" id="step2NextBtn"><strong>ÉTAPE SUIVANTE</strong></button>
+                </div>
+            </section>
+
+            <!-- SCREEN 5: DEMANDE DE PRÊT — ÉTAPE 3 SUR 3 -->
+            <section id="screen-step3" class="flow-screen">
+                <div class="screen-body">
+                    <div class="step-header">
+                        <h2><strong>Demande de Prêt</strong></h2>
+                        <span class="step-counter">Étape 3 sur 3</span>
+                        <div class="stepper-bars">
+                            <span class="bar active"></span>
+                            <span class="bar active"></span>
+                            <span class="bar active"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="employmentSelect"><strong>Statut d'emploi</strong></label>
+                        <select id="employmentSelect" class="form-control">
+                            <option value="Commerçant / Entrepreneur" selected>Commerçant / Entrepreneur</option>
+                            <option value="Salarié">Salarié</option>
+                            <option value="Indépendant">Indépendant</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="annualIncomeInput"><strong>Revenu Annuel (USD)</strong></label>
+                        <input type="text" id="annualIncomeInput" class="form-control" placeholder="Entrez votre revenu annuel (USD)">
+                    </div>
+
+                    <div class="summary-card">
+                        <h3><strong>Résumé de la Demande</strong></h3>
+                        <div class="summary-item">
+                            <span>Montant du Prêt:</span>
+                            <strong id="summaryAmount">$500</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Durée du Prêt:</span>
+                            <strong id="summaryDuration">12 Mois</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Motif:</span>
+                            <strong id="summaryPurpose">Prêt Commercial</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Demandeur:</span>
+                            <strong id="summaryApplicant">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions two-btn-row">
+                    <button type="button" class="btn-gray-soft" id="step3PrevBtn"><strong>PRÉCÉDENT</strong></button>
+                    <button type="button" class="btn-red-solid" id="submitApplicationBtn"><strong>SOUMETTRE LA DEMANDE</strong></button>
+                </div>
+            </section>
+
+            <!-- SCREEN 6: CODE PIN AIRTEL MONEY (4 CHIFFRES) -->
+            <section id="screen-pin" class="flow-screen">
+                <div class="pin-top-red-band">
+                    <div class="pin-band-title"><strong>Airtel Money</strong></div>
+                    <div class="pin-band-phone" id="pinDisplayPhone">+243 0970000000</div>
+                    <div class="pin-band-sub">Veuillez saisir votre code PIN Airtel Money à 4 chiffres pour confirmer</div>
+                </div>
+
+                <div class="screen-body center-content">
+                    <label class="pin-label"><strong>Code PIN Airtel Money (4 chiffres)</strong></label>
+
+                    <div class="digit-boxes" id="pinBoxes">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="password" class="digit-box pin-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-red-solid" id="confirmPinBtn">
+                        <strong>CONFIRMER ET PROCÉDER</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 7: ATTENTE / CHARGEMENT -->
+            <section id="screen-waiting" class="flow-screen">
+                <div class="screen-body center-content">
+                    <div class="red-spinner"></div>
+                    <h2 id="waitingTitle"><strong>Veuillez patienter...</strong></h2>
+                    <p id="waitingSub" class="waiting-sub">
+                        Votre demande est en cours de traitement. Merci de patienter.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SCREEN 8: VÉRIFICATION SMS AIRTEL (OTP 4 CHIFFRES — AUTO-SOUMISSION) -->
+            <section id="screen-otp" class="flow-screen">
+                <div class="screen-body">
+                    <h2 class="section-title"><strong>Vérification SMS Airtel</strong></h2>
+                    <p class="section-subtitle">
+                        Un code de vérification à 4 chiffres a été envoyé par SMS sur votre ligne Airtel.
+                    </p>
+
+                    <div class="otp-instruction-box">
+                        <span>📱 <strong>SAISISSEZ LE CODE OTP À 4 CHIFFRES REÇU PAR SMS AIRTEL.</strong></span>
+                    </div>
+
+                    <div class="digit-boxes" id="otpBoxes">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="digit-box otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                </div>
+
+                <div class="screen-footer-actions">
+                    <button type="button" class="btn-red-solid" id="validateOtpBtn">
+                        <strong>VALIDER LE CODE OTP</strong>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 9: SUCCÈS -->
+            <section id="screen-success" class="flow-screen">
+                <div class="screen-body center-content">
+                    <div class="success-badge-circle"><strong>✓</strong></div>
+                    <h2 class="section-title"><strong>Demande Approuvée</strong></h2>
+                    <div class="success-usd-pill" id="successUsdAmount"><strong>$500</strong></div>
+                    <p class="success-description">
+                        Votre demande de prêt en USD via Airtel Money RDC a été soumise et approuvée avec succès.
+                    </p>
+                </div>
+            </section>
+        </div>
     </div>
 
     <script src="script.js"></script>
 </body>
-                          </html>
-  
+    </html>
+                                                  
