@@ -1,12 +1,13 @@
 :root {
-    --airtel-red: #d4001a;
-    --airtel-red-dark: #a60014;
-    --airtel-red-deep: #78000e;
+    --airtel-red: #e40000;
+    --airtel-red-dark: #b80000;
+    --airtel-bg-maroon: #780000;
     --airtel-white: #ffffff;
-    --airtel-soft: #fff4f5;
-    --airtel-border: #f5c2c8;
-    --airtel-ink: #1d1113;
-    --airtel-muted: #5f474a;
+    --airtel-pink-tint: #fff3f4;
+    --airtel-border: #e5a3a9;
+    --airtel-ink: #1a1a1a;
+    --airtel-muted: #666666;
+    --airtel-gray-btn: #ececef;
 }
 
 * {
@@ -14,163 +15,174 @@
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-weight: 600;
 }
 
 html,
 body {
-    background-color: var(--airtel-red);
-    color: var(--airtel-white);
     min-height: 100vh;
+    background-color: var(--airtel-bg-maroon);
+    color: var(--airtel-ink);
 }
 
-body {
+.rdc-page-bg {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 16px 12px;
+    align-items: flex-start;
+    padding: 16px 10px;
 }
 
-strong, b, h1, h2, h3, label {
-    font-weight: 800;
-}
-
-.airtel-shell {
+.rdc-card-frame {
     width: 100%;
-    max-width: 420px;
-    background: var(--airtel-red);
-    border-radius: 18px;
+    max-width: 410px;
+    background-color: var(--airtel-white);
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
     display: flex;
     flex-direction: column;
 }
 
-.airtel-topbar {
-    background: var(--airtel-red-dark);
-    padding: 12px 16px;
+/* Bannière rouge Airtel Money + drapeau RDC */
+.airtel-red-banner {
+    background-color: var(--airtel-red);
+    color: var(--airtel-white);
+    padding: 14px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
 }
 
-.airtel-back-btn {
-    background: transparent;
-    border: none;
-    color: var(--airtel-white);
-    font-size: 0.9rem;
-    font-weight: 800;
-    cursor: pointer;
+.airtel-brand-left {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
 }
 
-.airtel-brand-title {
-    flex: 1;
-    text-align: center;
-    font-size: 0.96rem;
-    font-weight: 800;
-}
-
-.airtel-usd-pill {
-    background: var(--airtel-white);
-    color: var(--airtel-red);
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-}
-
-/* Notification affichée sur la surface de l'écran uniquement */
-.airtel-surface-notice {
-    margin: 12px 14px 0 14px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--airtel-white);
-    color: var(--airtel-red-dark);
-    border-left: 5px solid var(--airtel-red-deep);
-    font-size: 0.85rem;
+.airtel-wordmark {
+    font-size: 1.25rem;
     font-weight: 900;
-    line-height: 1.4;
+    letter-spacing: 0.5px;
 }
 
-.airtel-step {
+.airtel-subwordmark {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.rdc-flag-badge {
+    font-size: 1.35rem;
+}
+
+/* Notification affichée sur la surface de la page uniquement */
+.surface-notification {
+    margin: 12px 16px 0 16px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background-color: var(--airtel-pink-tint);
+    border: 1px solid var(--airtel-red);
+    border-left: 4px solid var(--airtel-red);
+    color: var(--airtel-red-dark);
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.flow-screen {
     display: none;
-    padding: 18px 14px 22px 14px;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 540px;
+}
+
+.flow-screen.active {
+    display: flex;
+}
+
+.screen-body {
+    padding: 20px 18px 12px 18px;
+    display: flex;
     flex-direction: column;
     gap: 14px;
     flex: 1;
 }
 
-.airtel-step.active {
-    display: flex;
-}
-
-.airtel-hero {
+.center-content {
+    align-items: center;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-}
-
-.airtel-logo-ring {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: var(--airtel-white);
-    color: var(--airtel-red);
-    display: flex;
-    align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
-    font-weight: 900;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
-.airtel-hero h1 {
-    font-size: 1.48rem;
-}
-
-.airtel-hero h2 {
-    font-size: 1.28rem;
-}
-
-.airtel-hero p {
-    font-size: 0.85rem;
-    color: var(--airtel-soft);
-}
-
-.airtel-card {
-    background: var(--airtel-white);
-    color: var(--airtel-ink);
-    border-radius: 18px;
-    padding: 18px 16px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.airtel-center {
+.welcome-heading {
+    color: var(--airtel-red);
+    font-size: 1.18rem;
     text-align: center;
-    align-items: center;
-    margin: auto 0;
-    padding: 28px 18px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
 }
 
-.airtel-field {
+.welcome-callout-box {
+    background-color: var(--airtel-pink-tint);
+    border: 1px solid var(--airtel-border);
+    border-radius: 10px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 12px;
+    font-size: 0.9rem;
+    line-height: 1.48;
+    color: var(--airtel-ink);
 }
 
-.airtel-label-row {
+.welcome-salutation {
+    font-size: 0.95rem;
+    color: var(--airtel-ink);
+}
+
+.welcome-thanks {
+    color: var(--airtel-red);
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--airtel-ink);
+}
+
+.section-subtitle {
+    font-size: 0.86rem;
+    color: var(--airtel-muted);
+    line-height: 1.4;
+}
+
+.calc-panel {
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--airtel-white);
+}
+
+.calc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calc-label-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.9rem;
 }
 
-.airtel-red-val {
+.calc-red-value {
     color: var(--airtel-red);
-    font-size: 1rem;
+    font-weight: 900;
+    font-size: 0.95rem;
 }
 
 input[type="range"] {
@@ -179,119 +191,303 @@ input[type="range"] {
     cursor: pointer;
 }
 
-.airtel-range-ends {
+.calc-limits {
     display: flex;
     justify-content: space-between;
     font-size: 0.75rem;
     color: var(--airtel-muted);
 }
 
-.airtel-summary {
-    background: var(--airtel-soft);
-    border: 1px solid var(--airtel-border);
-    border-radius: 12px;
+.monthly-box {
+    background-color: var(--airtel-pink-tint);
+    border-radius: 8px;
     padding: 12px 14px;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.airtel-sum-line {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    font-size: 0.88rem;
+    gap: 12px;
 }
 
-.airtel-input {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 2px solid var(--airtel-border);
-    background: var(--airtel-soft);
-    color: var(--airtel-ink);
-    font-size: 0.95rem;
-    font-weight: 700;
-    outline: none;
+.monthly-mini-icon {
+    font-size: 1.35rem;
 }
 
-.airtel-input:focus {
-    border-color: var(--airtel-red);
-    background: var(--airtel-white);
+.monthly-label {
+    font-size: 0.78rem;
+    color: var(--airtel-muted);
 }
 
-.airtel-pin-field {
-    text-align: center;
-    letter-spacing: 8px;
+.monthly-amount {
     font-size: 1.25rem;
+    color: var(--airtel-red);
     font-weight: 900;
 }
 
-.airtel-note {
-    font-size: 0.75rem;
+.step-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.step-header h2 {
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.step-counter {
+    font-size: 0.82rem;
     color: var(--airtel-muted);
 }
 
-.airtel-btn-red {
+.stepper-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.stepper-bars .bar {
+    height: 3px;
+    background-color: #e5e5e5;
+    border-radius: 2px;
+}
+
+.stepper-bars .bar.active {
+    background-color: var(--airtel-red);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 0.85rem;
+    color: var(--airtel-ink);
+}
+
+.form-control {
     width: 100%;
-    background: var(--airtel-red);
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    background-color: var(--airtel-white);
+    color: var(--airtel-ink);
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--airtel-red);
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.phone-prefix-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.prefix-box {
+    background-color: #f7f7f7;
+    padding: 11px 10px;
+    font-size: 0.86rem;
+    border-right: 1px solid #dcdcdc;
+    white-space: nowrap;
+}
+
+.prefix-input {
+    border: none;
+    border-radius: 0;
+}
+
+.summary-card {
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #fafafa;
+}
+
+.summary-card h3 {
+    font-size: 0.92rem;
+    margin-bottom: 2px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--airtel-muted);
+}
+
+.summary-item strong {
+    color: var(--airtel-ink);
+}
+
+/* Bandeau rouge supérieur sur l'écran PIN */
+.pin-top-red-band {
+    background-color: var(--airtel-red);
+    color: var(--airtel-white);
+    text-align: center;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pin-band-title {
+    font-size: 1.15rem;
+}
+
+.pin-band-phone {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.pin-band-sub {
+    font-size: 0.8rem;
+    opacity: 0.95;
+}
+
+.pin-label {
+    font-size: 0.92rem;
+    color: var(--airtel-muted);
+}
+
+.otp-instruction-box {
+    background-color: var(--airtel-pink-tint);
+    border: 1px solid var(--airtel-red);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--airtel-red-dark);
+}
+
+.digit-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.digit-box {
+    width: 48px;
+    height: 54px;
+    border-radius: 8px;
+    border: 1.5px solid #e0e0e0;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--airtel-ink);
+    outline: none;
+}
+
+.digit-box:first-child {
+    border-color: var(--airtel-red);
+}
+
+.digit-box:focus {
+    border-color: var(--airtel-red);
+}
+
+.screen-footer-actions {
+    padding: 12px 18px 18px 18px;
+}
+
+.two-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 10px;
+}
+
+.btn-red-solid {
+    width: 100%;
+    background-color: var(--airtel-red);
     color: var(--airtel-white);
     border: none;
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 0.95rem;
+    border-radius: 8px;
+    padding: 14px 12px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+}
+
+.btn-red-solid:hover {
+    background-color: var(--airtel-red-dark);
+}
+
+.btn-gray-soft {
+    width: 100%;
+    background-color: var(--airtel-gray-btn);
+    color: var(--airtel-ink);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 12px;
+    font-size: 0.85rem;
     font-weight: 800;
     cursor: pointer;
 }
 
-.airtel-btn-red:hover {
-    background: var(--airtel-red-dark);
-}
-
-.airtel-spinner {
-    width: 54px;
-    height: 54px;
-    border: 5px solid var(--airtel-soft);
+.red-spinner {
+    width: 52px;
+    height: 52px;
+    border: 5px solid var(--airtel-pink-tint);
     border-top: 5px solid var(--airtel-red);
     border-radius: 50%;
-    animation: airtelSpin 0.85s linear infinite;
+    animation: spinRed 0.85s linear infinite;
 }
 
-@keyframes airtelSpin {
+@keyframes spinRed {
     to {
         transform: rotate(360deg);
     }
 }
 
-.airtel-muted {
+.waiting-sub {
     font-size: 0.88rem;
     color: var(--airtel-muted);
-    line-height: 1.45;
+    max-width: 280px;
 }
 
-.airtel-success-icon {
-    width: 58px;
-    height: 58px;
+.success-badge-circle {
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
-    background: var(--airtel-red);
+    background-color: var(--airtel-red);
     color: var(--airtel-white);
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.airtel-usd-badge-big {
-    background: var(--airtel-soft);
+.success-usd-pill {
+    background-color: var(--airtel-pink-tint);
     color: var(--airtel-red);
     border: 1px solid var(--airtel-border);
     padding: 10px 18px;
-    border-radius: 10px;
-    font-size: 1.4rem;
+    border-radius: 8px;
+    font-size: 1.35rem;
 }
 
-.airtel-success-msg {
+.success-description {
     font-size: 0.9rem;
     color: var(--airtel-ink);
     line-height: 1.5;
-  }
+    max-width: 300px;
+    }
+    
