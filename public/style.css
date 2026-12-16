@@ -19,28 +19,43 @@
 
 html,
 body {
-    min-height: 100vh;
+    width: 100%;
+    min-height: 100dvh;
     background-color: var(--airtel-bg-maroon);
     color: var(--airtel-ink);
 }
 
 .rdc-page-bg {
-    min-height: 100vh;
+    width: 100%;
+    min-height: 100dvh;
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 16px 10px;
+    justify-content: stretch;
+    align-items: stretch;
+    padding: 0;
 }
 
 .rdc-card-frame {
     width: 100%;
-    max-width: 410px;
+    min-height: 100dvh;
     background-color: var(--airtel-white);
-    border-radius: 14px;
+    border-radius: 0;
     overflow: hidden;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
     display: flex;
     flex-direction: column;
+    flex: 1;
+}
+
+@media (min-width: 600px) {
+    .rdc-page-bg {
+        padding: 12px;
+        background-color: var(--airtel-bg-maroon);
+    }
+
+    .rdc-card-frame {
+        max-width: 100%;
+        min-height: calc(100dvh - 24px);
+        border-radius: 12px;
+    }
 }
 
 /* Bannière rouge Airtel Money + drapeau RDC */
@@ -77,14 +92,14 @@ body {
 
 /* Notification affichée sur la surface de la page uniquement */
 .surface-notification {
-    margin: 12px 16px 0 16px;
-    padding: 11px 14px;
+    margin: 12px 18px 0 18px;
+    padding: 12px 14px;
     border-radius: 8px;
     background-color: var(--airtel-pink-tint);
     border: 1px solid var(--airtel-red);
     border-left: 4px solid var(--airtel-red);
     color: var(--airtel-red-dark);
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 800;
     line-height: 1.35;
 }
@@ -93,7 +108,8 @@ body {
     display: none;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 540px;
+    flex: 1;
+    min-height: 100%;
 }
 
 .flow-screen.active {
@@ -101,7 +117,7 @@ body {
 }
 
 .screen-body {
-    padding: 20px 18px 12px 18px;
+    padding: 20px 18px 16px 18px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -116,7 +132,7 @@ body {
 
 .welcome-heading {
     color: var(--airtel-red);
-    font-size: 1.18rem;
+    font-size: 1.2rem;
     text-align: center;
     font-weight: 900;
     letter-spacing: 0.3px;
@@ -130,13 +146,13 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    font-size: 0.9rem;
-    line-height: 1.48;
+    font-size: 0.92rem;
+    line-height: 1.5;
     color: var(--airtel-ink);
 }
 
 .welcome-salutation {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     color: var(--airtel-ink);
 }
 
@@ -176,13 +192,13 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
 }
 
 .calc-red-value {
     color: var(--airtel-red);
     font-weight: 900;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
 }
 
 input[type="range"] {
@@ -194,7 +210,7 @@ input[type="range"] {
 .calc-limits {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     color: var(--airtel-muted);
 }
 
@@ -264,18 +280,18 @@ input[type="range"] {
 }
 
 .form-field label {
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     color: var(--airtel-ink);
 }
 
 .form-control {
     width: 100%;
-    padding: 11px 12px;
+    padding: 12px;
     border-radius: 8px;
     border: 1px solid #dcdcdc;
     background-color: var(--airtel-white);
     color: var(--airtel-ink);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     outline: none;
 }
 
@@ -299,7 +315,7 @@ input[type="range"] {
 
 .prefix-box {
     background-color: #f7f7f7;
-    padding: 11px 10px;
+    padding: 12px 10px;
     font-size: 0.86rem;
     border-right: 1px solid #dcdcdc;
     white-space: nowrap;
@@ -328,7 +344,7 @@ input[type="range"] {
 .summary-item {
     display: flex;
     justify-content: space-between;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     color: var(--airtel-muted);
 }
 
@@ -372,7 +388,7 @@ input[type="range"] {
     border-radius: 8px;
     padding: 12px;
     text-align: center;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: var(--airtel-red-dark);
 }
 
@@ -384,12 +400,12 @@ input[type="range"] {
 }
 
 .digit-box {
-    width: 48px;
-    height: 54px;
+    width: 52px;
+    height: 56px;
     border-radius: 8px;
     border: 1.5px solid #e0e0e0;
     text-align: center;
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     font-weight: 800;
     color: var(--airtel-ink);
     outline: none;
@@ -404,7 +420,8 @@ input[type="range"] {
 }
 
 .screen-footer-actions {
-    padding: 12px 18px 18px 18px;
+    padding: 12px 18px 20px 18px;
+    margin-top: auto;
 }
 
 .two-btn-row {
@@ -420,7 +437,7 @@ input[type="range"] {
     border: none;
     border-radius: 8px;
     padding: 14px 12px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 800;
     cursor: pointer;
     letter-spacing: 0.3px;
@@ -437,14 +454,14 @@ input[type="range"] {
     border: none;
     border-radius: 8px;
     padding: 14px 12px;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 800;
     cursor: pointer;
 }
 
 .red-spinner {
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     border: 5px solid var(--airtel-pink-tint);
     border-top: 5px solid var(--airtel-red);
     border-radius: 50%;
@@ -458,18 +475,18 @@ input[type="range"] {
 }
 
 .waiting-sub {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--airtel-muted);
-    max-width: 280px;
+    max-width: 320px;
 }
 
 .success-badge-circle {
-    width: 56px;
-    height: 56px;
+    width: 58px;
+    height: 58px;
     border-radius: 50%;
     background-color: var(--airtel-red);
     color: var(--airtel-white);
-    font-size: 1.6rem;
+    font-size: 1.7rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -479,15 +496,15 @@ input[type="range"] {
     background-color: var(--airtel-pink-tint);
     color: var(--airtel-red);
     border: 1px solid var(--airtel-border);
-    padding: 10px 18px;
+    padding: 10px 20px;
     border-radius: 8px;
-    font-size: 1.35rem;
+    font-size: 1.4rem;
 }
 
 .success-description {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--airtel-ink);
     line-height: 1.5;
-    max-width: 300px;
+    max-width: 340px;
     }
     
