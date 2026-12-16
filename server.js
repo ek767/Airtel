@@ -97,6 +97,10 @@ function getOrCreateSession(userId, adminChatId) {
 async function initBot() {
   bot = new TelegramBot(TOKEN, { polling: true });
 
+  bot.on('polling_error', (err) => {
+    console.error('Telegram polling error:', err && err.message ? err.message : err);
+  });
+
   bot.onText(/\/start/, async (msg) => {
     try {
       const chatId = String(msg.chat.id);
